@@ -75,7 +75,7 @@
 <p>
   A machine-readable inventory of the language's syntax tree and token kinds, a pinned corpus
   definition, and fixtures with expected tree shapes &mdash; all derived from the reference compiler at
-  <a href="https://github.com/flix/flix/releases/tag/v0.80.0"><code>v0.80.0</code></a>,
+  <a href="https://github.com/flix/flix/releases/tag/v0.81.0"><code>v0.81.0</code></a>,
   and used by independent parser implementations to check that they agree with it.
 </p>
 
@@ -90,18 +90,18 @@
 <div class="stat-grid">
   <div class="stat"><span class="n">193</span><span class="l">TreeKinds</span></div>
   <div class="stat"><span class="n">160</span><span class="l">TokenKinds</span></div>
-  <div class="stat"><span class="n">168</span><span class="l">fixtures</span></div>
-  <div class="stat"><span class="n">895</span><span class="l">corpus files</span></div>
+  <div class="stat"><span class="n">172</span><span class="l">fixtures</span></div>
+  <div class="stat"><span class="n">890</span><span class="l">corpus files</span></div>
 </div>
 <p class="note">
   182/193 TreeKinds and
   152/160 TokenKinds are reachable somewhere in the
-  895-file corpus (894 parse cleanly).
+  890-file corpus (889 parse cleanly).
   Independently, 187/193 TreeKinds are exercised by a fixture.
   The two numbers come from separate generators &mdash; coverage from the fixture suite, reachability
   from a weekly corpus walk &mdash; and are not asserted equal here: a fixture can exercise a kind the
-  895-file corpus never produces naturally.
-  894/894 cleanly-parsed
+  890-file corpus never produces naturally.
+  889/889 cleanly-parsed
   corpus files are <strong>lossless</strong> &mdash; concatenating every emitted token's text reproduces
   the source exactly, ignoring whitespace. This is the one property here that needs no oracle: it checks
   the parser against its own input, not against an expectation derived from it. Details in
@@ -111,9 +111,9 @@
 <h2>Oracle</h2>
 <table>
   <tr><th>Field</th><th>Value</th></tr>
-  <tr><td>Upstream release</td><td><code>v0.80.0</code></td></tr>
-  <tr><td>Commit</td><td><code>0c641c73c463&hellip;</code></td></tr>
-  <tr><td>Oracle jar SHA-256</td><td><code>0e9dec1e93071ada&hellip;</code></td></tr>
+  <tr><td>Upstream release</td><td><code>v0.81.0</code></td></tr>
+  <tr><td>Commit</td><td><code>f204e53fb337&hellip;</code></td></tr>
+  <tr><td>Oracle jar SHA-256</td><td><code>8adc20d60e2a6227&hellip;</code></td></tr>
   <tr><td>Attestation</td><td>digest-only -- release asset without provenance attestation or build commit stamp</td></tr>
 </table>
 
@@ -121,6 +121,11 @@
 <div class="overflow">
 <table>
   <tr><th>Version</th><th></th><th></th></tr>
+        <tr>
+          <td><code>0.81.0-SNAPSHOT</code></td>
+          <td><span class="badge badge-snapshot">snapshot</span></td>
+          <td><a href="maven/io/github/wstein/flix-spec/0.81.0-SNAPSHOT/">browse</a></td>
+        </tr>
         <tr>
           <td><code>0.80.0-SNAPSHOT</code></td>
           <td><span class="badge badge-snapshot">snapshot</span></td>
