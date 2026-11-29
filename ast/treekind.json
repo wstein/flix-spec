@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "generatedBy": "flix.spec.TreeKindExtractor",
   "toolVersion": "1.0.0",
-  "upstreamCommit": "0c641c73c4635dee992d01c4364f224ea56d9a46",
-  "oracleSha256": "0e9dec1e93071ada5eaba2e187499f0880b574e7e4ef62937d6f31c661c1fda0",
+  "upstreamCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "oracleSha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74",
   "treeKindCount": 193,
   "treeKindDigest": "d4ca310e5cdb474d3395cafa176e9e260bd51b4e50e8af99b47767554ce8eee3",
   "kinds": [

@@ -81,11 +81,7 @@ class ProjectionExtractorTest extends AnyFunSuite with Matchers {
   private val ErrorKinds = List("ErrorTree", "OperatorError", "TrailingDot", "UnclosedMark")
 
   test("negative fixtures show malformation in the raw tree; positive fixtures show none") {
-    // Evidence is a diagnostic *or* an error kind, not a diagnostic alone. Parser2 recovers
-    // silently from some malformed input and defers the error to a later phase: a block
-    // containing `1 2` yields a synthetic OperatorError node and no parser diagnostic at all,
-    // because Weeder2 is what turns it into MissingBinaryOperator. A consumer cannot be required
-    // to report a diagnostic where the reference itself reports none.
+    // Recovery may be represented by a diagnostic, a synthetic error kind, or both.
     rawTrees.foreach { p =>
       val body = Files.readString(p)
       val isNegative = body.contains("\"source\": \"fixtures/negative/")

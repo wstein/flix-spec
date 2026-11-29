@@ -49,9 +49,9 @@ class ReleaseBundleTest extends AnyFunSuite with Matchers {
     List("fixtures/raw", "fixtures/expected", "ast/transparency.json").foreach(p =>
       Files.exists(data.resolve(p)) shouldBe true
     )
-    SyntaxProfiles.validate(data) shouldBe 11
+    SyntaxProfiles.validate(data) shouldBe 12
     SyntaxProfiles.Versions.foreach(v => SyntaxProfiles.select(data, v)("version").asString shouldBe v)
-    SyntaxProfiles.Versions.map(v => SyntaxProfiles.select(data, v)("cases").asArray.size).sum shouldBe 99
+    SyntaxProfiles.Versions.map(v => SyntaxProfiles.select(data, v)("cases").asArray.size).sum shouldBe 108
   }
 
   test("omitting profiles from staged data fails release assembly rather than shipping a partial bundle") {

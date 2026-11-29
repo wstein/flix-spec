@@ -233,7 +233,7 @@ its own numbers, or more divergences listed than counted.
 
 Vocabulary coverage does not distinguish syntax forms sharing a kind. The separate
 [syntax variant catalogue](SYNTAX-COVERAGE.md) binds each declared variant to a source citation,
-fixture, structured tree predicate and diagnostic identities. Its 21 current variants are a bounded
+fixture, structured tree predicate and diagnostic identities. Its 32 current variants are a bounded
 catalogue, not a claim about the fraction of the grammar covered. Historical probes and their exact
 oracle selection are described in [syntax profiles](SYNTAX-PROFILES.md).
 
@@ -250,6 +250,11 @@ negative `comments__misplaced-inline-doc`, `comments__orphan-doc-at-eof` and
 `comments__doc-inside-expression` fixtures distinguish those cases. Comment tokens remain in
 `PlainComment` nodes even when diagnosed; normalization preserves them and their diagnostics.
 
+At v0.81.0, `MissingBinaryOperator`, `IllegalEnum`,
+`IllegalOperationTypeParams` and `IllegalEffectfulOperation` are parser
+diagnostics. Their negative fixtures record kind, line and recovery tree;
+columns and messages remain advisory.
+
 ## Transparency, and why it is symmetric
 
 Parsers disagree about wrapper nodes far more than about structure. A large fraction of canonical
@@ -261,7 +266,7 @@ The exact figure is **generated**, not written here: `ast/coverage.json` carries
 `generateCoverage` whenever fixtures change.
 
 <!-- generated: wrappers -->
-At this pin that is **560 of 4750 nodes (11.8%)**, across 168 fixtures.
+At this pin that is **565 of 4815 nodes (11.7%)**, across 172 fixtures.
 Read [`ast/coverage.json`](../ast/coverage.json) for the per-kind `alwaysSingleChildWrapper`
 breakdown; this paragraph is regenerated from it rather than retyped.
 <!-- /generated: wrappers -->
@@ -417,8 +422,8 @@ found it; that is what the corpus is for. Narrowing the `$` exclusion to exactly
 behaviour is what closed them.
 
 <!-- generated: lossless -->
-It now holds on **all 168 fixtures and all 894
-cleanly-parsed corpus files** — 894 of the 895 corpus files parse without error, and the
+It now holds on **all 172 fixtures and all 889
+cleanly-parsed corpus files** — 889 of the 890 corpus files parse without error, and the
 remainder are excluded rather than failing (see below).
 <!-- /generated: lossless -->
 

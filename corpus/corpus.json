@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "upstream": {
     "repository": "https://github.com/flix/flix",
-    "commit": "0c641c73c4635dee992d01c4364f224ea56d9a46",
-    "treeHash": "0f545f3521e6628e7eda47b73df36f104f492612"
+    "commit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+    "treeHash": "73447c5f4abef5dbcef3f48967dbb72a3620107f"
   },
   "counts": {
-    "totalFlixFiles": 895,
-    "mainFlixFiles": 718,
+    "totalFlixFiles": 890,
+    "mainFlixFiles": 713,
     "exampleFlixFiles": 177
   },
   "inclusionRules": {

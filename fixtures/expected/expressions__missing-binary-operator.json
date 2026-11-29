@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "generatedBy": "flix.spec.ProjectionExtractor",
+  "toolVersion": "2.0.0",
+  "form": "normalized",
+  "upstreamCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "oracleSha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74",
+  "units": [
+    {
+      "source": "fixtures/negative/expressions__missing-binary-operator.flix",
+      "diagnostics": [
+      {"kind":"MissingBinaryOperator","line":2,"col":10,"message":"MissingBinaryOperator(OtherExpr,fixtures/negative/expressions__missing-binary-operator.flix:2:10)"}
+    ],
+      "tree": {"kind":"Root","span":{"start":{"line":1,"col":1},"end":{"line":4,"col":1}},"children":[{"kind":"Decl.Def","span":{"start":{"line":1,"col":1},"end":{"line":3,"col":2}},"children":[{"token":"KeywordDef","text":"def","start":{"line":1,"col":1},"end":{"line":1,"col":4}},{"kind":"Ident","span":{"start":{"line":1,"col":5},"end":{"line":1,"col":8}},"children":[{"token":"NameLowercase","text":"foo","start":{"line":1,"col":5},"end":{"line":1,"col":8}}]},{"kind":"ParameterList","span":{"start":{"line":1,"col":8},"end":{"line":1,"col":10}},"children":[{"token":"ParenL","text":"(","start":{"line":1,"col":8},"end":{"line":1,"col":9}},{"token":"ParenR","text":")","start":{"line":1,"col":9},"end":{"line":1,"col":10}}]},{"token":"Colon","text":":","start":{"line":1,"col":10},"end":{"line":1,"col":11}},{"kind":"Ident","span":{"start":{"line":1,"col":12},"end":{"line":1,"col":16}},"children":[{"token":"NameUppercase","text":"Bool","start":{"line":1,"col":12},"end":{"line":1,"col":16}}]},{"token":"Equal","text":"=","start":{"line":1,"col":17},"end":{"line":1,"col":18}},{"kind":"Expr.Block","span":{"start":{"line":1,"col":19},"end":{"line":3,"col":2}},"children":[{"token":"CurlyL","text":"{","start":{"line":1,"col":19},"end":{"line":1,"col":20}},{"kind":"Expr.Binary","span":{"start":{"line":2,"col":5},"end":{"line":2,"col":15}},"children":[{"kind":"Expr.Literal","span":{"start":{"line":2,"col":5},"end":{"line":2,"col":10}},"children":[{"token":"KeywordFalse","text":"false","start":{"line":2,"col":5},"end":{"line":2,"col":10}}]},{"kind":"Operator","span":{"start":{"line":2,"col":11},"end":{"line":2,"col":10}},"children":[]},{"kind":"Expr.Literal","span":{"start":{"line":2,"col":11},"end":{"line":2,"col":15}},"children":[{"token":"KeywordTrue","text":"true","start":{"line":2,"col":11},"end":{"line":2,"col":15}}]}]},{"token":"CurlyR","text":"}","start":{"line":3,"col":1},"end":{"line":3,"col":2}}]}]}]}
+    }
+  ]
+}

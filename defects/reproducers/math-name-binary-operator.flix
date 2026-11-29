@@ -1,9 +1,7 @@
 // A user-defined operator named with a math symbol, used infix.
 //
-// Parser2 accepts it: TokenKind.NameMath is a binary operator (TokenKind.scala:454) and the
-// expression closes as Expr.Binary with the symbol under Operator. Weeder2.visitBinaryExpr then
-// matches the operator token against a fixed set that does not include NameMath, and falls through
-// to `throw InternalCompilerException("Expr.Binary operator not recognized")`.
+// Parser2 accepts it as Expr.Binary. Weeder2 crashes on this operator in v0.80.0;
+// v0.81.0 handles NameMath explicitly and weeds it successfully.
 def ⊆(x: Bool, y: Bool): Bool = x and y
 
-def main(): Bool = true ⊆ false
+def testInfix(): Bool = true ⊆ false

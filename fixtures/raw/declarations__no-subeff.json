@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "generatedBy": "flix.spec.ProjectionExtractor",
+  "toolVersion": "2.0.0",
+  "form": "raw",
+  "upstreamCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "oracleSha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74",
+  "units": [
+    {
+      "source": "fixtures/positive/declarations__no-subeff.flix",
+      "diagnostics": [],
+      "tree": {"kind":"Root","span":{"start":{"line":1,"col":1},"end":{"line":3,"col":1}},"children":[{"kind":"UsesOrImports.UseOrImportList","span":{"start":{"line":1,"col":1},"end":{"line":1,"col":1}},"children":[]},{"kind":"Decl.Def","span":{"start":{"line":1,"col":1},"end":{"line":2,"col":19}},"children":[{"kind":"AnnotationList","span":{"start":{"line":1,"col":1},"end":{"line":1,"col":10}},"children":[{"token":"Annotation","text":"@NoSubEff","start":{"line":1,"col":1},"end":{"line":1,"col":10}}]},{"kind":"ModifierList","span":{"start":{"line":1,"col":10},"end":{"line":1,"col":10}},"children":[]},{"token":"KeywordDef","text":"def","start":{"line":2,"col":1},"end":{"line":2,"col":4}},{"kind":"Ident","span":{"start":{"line":2,"col":5},"end":{"line":2,"col":6}},"children":[{"token":"NameLowercase","text":"f","start":{"line":2,"col":5},"end":{"line":2,"col":6}}]},{"kind":"ParameterList","span":{"start":{"line":2,"col":6},"end":{"line":2,"col":8}},"children":[{"token":"ParenL","text":"(","start":{"line":2,"col":6},"end":{"line":2,"col":7}},{"token":"ParenR","text":")","start":{"line":2,"col":7},"end":{"line":2,"col":8}}]},{"token":"Colon","text":":","start":{"line":2,"col":8},"end":{"line":2,"col":9}},{"kind":"Type.Type","span":{"start":{"line":2,"col":10},"end":{"line":2,"col":14}},"children":[{"kind":"QName","span":{"start":{"line":2,"col":10},"end":{"line":2,"col":14}},"children":[{"kind":"Ident","span":{"start":{"line":2,"col":10},"end":{"line":2,"col":14}},"children":[{"token":"NameUppercase","text":"Unit","start":{"line":2,"col":10},"end":{"line":2,"col":14}}]}]}]},{"token":"Equal","text":"=","start":{"line":2,"col":15},"end":{"line":2,"col":16}},{"kind":"Expr.Expr","span":{"start":{"line":2,"col":17},"end":{"line":2,"col":19}},"children":[{"kind":"Expr.Tuple","span":{"start":{"line":2,"col":17},"end":{"line":2,"col":19}},"children":[{"token":"ParenL","text":"(","start":{"line":2,"col":17},"end":{"line":2,"col":18}},{"token":"ParenR","text":")","start":{"line":2,"col":18},"end":{"line":2,"col":19}}]}]}]}]}
+    }
+  ]
+}

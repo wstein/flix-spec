@@ -1,0 +1,2 @@
+@NoSubEff
+def f(): Unit = ()
