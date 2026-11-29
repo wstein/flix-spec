@@ -25,8 +25,8 @@ import scala.jdk.CollectionConverters._
   *     It parses cleanly and yields `Decl.Redef -> ModifierList[KeywordPub]`, and when upstream finally removes it,
   *     `Parser2` will not change -- so no fixture, no digest and no lane here would move. The suite would go on
   *     blessing syntax the compiler rejects.
-  *   - **The three `ParseError` variants raised only by `Weeder2`** -- `MissingRegion`, `NeedAtleastOne`,
-  *     `MissingBinaryOperator` -- which `README.md` excludes from its diagnostic-kind coverage as out of scope.
+  *   - **The two `ParseError` variants raised only by `Weeder2`** -- `MissingRegion`, `NeedAtleastOne` -- which
+  *     `README.md` excludes from its diagnostic-kind coverage as out of scope.
   *
   * Run with `xnodeprecated = true`, which is what `Options.DefaultTest` uses and therefore the standard Flix's own
   * library is held to.

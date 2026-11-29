@@ -2,23 +2,23 @@
   "schemaVersion": 1,
   "upstream": {
     "repository": "https://github.com/flix/flix",
-    "tag": "v0.80.0",
-    "commit": "0c641c73c4635dee992d01c4364f224ea56d9a46",
-    "treeHash": "0f545f3521e6628e7eda47b73df36f104f492612",
+    "tag": "v0.81.0",
+    "commit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+    "treeHash": "73447c5f4abef5dbcef3f48967dbb72a3620107f",
     "vocabularySources": {
       "main/src/ca/uwaterloo/flix/language/ast/SyntaxTree.scala": "6b3f1202cc6e8f976ea9dc34dede2e6ced44b0ba",
       "main/src/ca/uwaterloo/flix/language/ast/TokenKind.scala": "a08cff744784cfec96c7509977a6051d594823bd",
-      "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala": "feddb5b40fc8985ae71155c0ed3bca534ea4e59e",
-      "main/src/ca/uwaterloo/flix/language/phase/Lexer.scala": "b90c77c0da120c92fb4db2d2c45300babf940bb8"
+      "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala": "4bb088db6f1ae578e071eae1d42a384c2f1d37be",
+      "main/src/ca/uwaterloo/flix/language/phase/Lexer.scala": "beaed875ce9f56500de0f3a7f226ed2bcb9bd5bb"
     },
     "vocabularySourcesNote": "Blob SHAs at the pinned commit for the files that define the tree and token vocabularies and the parser's behaviour. tools/oracle/check-drift.sh compares these against upstream to detect that the oracle has moved in a way that matters -- a release-tag comparison alone reports 'current' while master has already changed these."
   },
   "oracleArtifact": {
     "kind": "release-asset",
-    "url": "https://github.com/flix/flix/releases/download/v0.80.0/flix.jar",
-    "sha256": "0e9dec1e93071ada5eaba2e187499f0880b574e7e4ef62937d6f31c661c1fda0",
-    "sizeBytes": 40265356,
-    "jarEntries": 20571,
+    "url": "https://github.com/flix/flix/releases/download/v0.81.0/flix.jar",
+    "sha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74",
+    "sizeBytes": 40322688,
+    "jarEntries": 20600,
     "attestation": "digest-only -- release asset without provenance attestation or build commit stamp",
     "note": "Pinned by digest, not rebuilt. The digest above is the contract; nothing here re-derives it. Historical evidence that a same-commit rebuild need not match a release asset remains in docs/phase0-spike.md section 'Q2'."
   },
@@ -64,6 +64,6 @@
   "treeKindDigest": "d4ca310e5cdb474d3395cafa176e9e260bd51b4e50e8af99b47767554ce8eee3",
   "tokenKindCount": 160,
   "tokenKindDigest": "b93d590501656a01874a2a1761a7d0b0cee9d993859c87099e9256adaa72be69",
-  "annotationCount": 16,
-  "annotationDigest": "bab9fe325bea849269b32b4b09d7e6d985fcfb3c082382f94dd840d8c36e3d9a"
+  "annotationCount": 17,
+  "annotationDigest": "915e26f169abba7bd32a962ee3aa33492562e448d1e1ce24c970d5f871b802e0"
 }

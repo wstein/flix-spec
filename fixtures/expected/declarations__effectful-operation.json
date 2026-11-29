@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "generatedBy": "flix.spec.ProjectionExtractor",
+  "toolVersion": "2.0.0",
+  "form": "normalized",
+  "upstreamCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "oracleSha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74",
+  "units": [
+    {
+      "source": "fixtures/negative/declarations__effectful-operation.flix",
+      "diagnostics": [
+      {"kind":"IllegalEffectfulOperation","line":2,"col":15,"message":"IllegalEffectfulOperation(Unknown,fixtures/negative/declarations__effectful-operation.flix:2:15)"}
+    ],
+      "tree": {"kind":"Root","span":{"start":{"line":1,"col":1},"end":{"line":4,"col":1}},"children":[{"kind":"Decl.Effect","span":{"start":{"line":1,"col":1},"end":{"line":3,"col":2}},"children":[{"token":"KeywordEff","text":"eff","start":{"line":1,"col":1},"end":{"line":1,"col":4}},{"kind":"Ident","span":{"start":{"line":1,"col":5},"end":{"line":1,"col":6}},"children":[{"token":"NameUppercase","text":"E","start":{"line":1,"col":5},"end":{"line":1,"col":6}}]},{"token":"CurlyL","text":"{","start":{"line":1,"col":7},"end":{"line":1,"col":8}},{"kind":"Decl.Op","span":{"start":{"line":2,"col":5},"end":{"line":2,"col":24}},"children":[{"token":"KeywordDef","text":"def","start":{"line":2,"col":5},"end":{"line":2,"col":8}},{"kind":"Ident","span":{"start":{"line":2,"col":9},"end":{"line":2,"col":11}},"children":[{"token":"NameLowercase","text":"op","start":{"line":2,"col":9},"end":{"line":2,"col":11}}]},{"kind":"ParameterList","span":{"start":{"line":2,"col":11},"end":{"line":2,"col":13}},"children":[{"token":"ParenL","text":"(","start":{"line":2,"col":11},"end":{"line":2,"col":12}},{"token":"ParenR","text":")","start":{"line":2,"col":12},"end":{"line":2,"col":13}}]},{"token":"Colon","text":":","start":{"line":2,"col":13},"end":{"line":2,"col":14}},{"kind":"Ident","span":{"start":{"line":2,"col":15},"end":{"line":2,"col":19}},"children":[{"token":"NameUppercase","text":"Unit","start":{"line":2,"col":15},"end":{"line":2,"col":19}}]},{"token":"Backslash","text":"\\","start":{"line":2,"col":20},"end":{"line":2,"col":21}},{"kind":"Ident","span":{"start":{"line":2,"col":22},"end":{"line":2,"col":24}},"children":[{"token":"NameUppercase","text":"IO","start":{"line":2,"col":22},"end":{"line":2,"col":24}}]}]},{"token":"CurlyR","text":"}","start":{"line":3,"col":1},"end":{"line":3,"col":2}}]}]}
+    }
+  ]
+}

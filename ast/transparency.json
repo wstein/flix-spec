@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "upstreamCommit": "0c641c73c4635dee992d01c4364f224ea56d9a46",
-  "note": "HAND-MAINTAINED. The curated input to fixture normalisation: every entry names a canonical TreeKind that ProjectionExtractor removes when it writes fixtures/expected/, and that fixtures/raw/ still carries verbatim. Three rules exist. `elide` is for nodes that contribute no leaf content of their own, and it fires per occurrence: the node is dropped where it is empty, replaced by its child where it holds exactly one, and kept where it holds two or more, because splicing a branching node would discard real structure rather than a wrapper. An entry therefore does not have to show that the kind is always a wrapper -- only that where it holds one child, that child is the whole content, and that it never holds a token directly at that arity, which would splice a bare token into the parent and give it a role no position can express. `elide-empty` is weaker still and is the only rule admissible for a node that holds its tokens directly: it drops the node where it is empty and leaves every other occurrence exactly as it stands, because replacing such a node by its single child would splice a bare token into the parent and strip the role the node's name was carrying. `splice` is for the error vocabulary, which is not syntax at all; splicing it out is what makes the main conformance lane measure structure *modulo* recovery, and the recovery lane is where its shape is measured instead. Every reason below is an argument about the reference's own structure. A reason of the form 'consumer X does not produce one' is inadmissible and must be rejected in review: this repository instruments a single consumer, so no automated check can distinguish a neutral rule from one shaped by that consumer, and the reasons are the only thing that can. Line numbers refer to upstreamCommit, so a pin bump fails until every citation has been re-read against the new source. Deliberately absent: UnclosedMark. It is a placeholder the parser overwrites and can appear in no tree from any input, so it is argued in ast/unattachable.json instead -- a normalisation rule for a node that never occurs would be unfalsifiable, and claiming it is 'measured in the recovery lane' would be false. At v0.80.0 the per-entry arity arguments describe grammar construction before comment reinsertion. Parser2.scala:317-480 may add PlainComment or DocComment children alongside those grammar children; those remain real children and the same per-occurrence arity guard keeps branching occurrences intact. Neither comment kind is transparent.",
+  "upstreamCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "note": "HAND-MAINTAINED. The curated input to fixture normalisation: every entry names a canonical TreeKind that ProjectionExtractor removes when it writes fixtures/expected/, and that fixtures/raw/ still carries verbatim. Three rules exist. `elide` is for nodes that contribute no leaf content of their own, and it fires per occurrence: the node is dropped where it is empty, replaced by its child where it holds exactly one, and kept where it holds two or more, because splicing a branching node would discard real structure rather than a wrapper. An entry therefore does not have to show that the kind is always a wrapper -- only that where it holds one child, that child is the whole content, and that it never holds a token directly at that arity, which would splice a bare token into the parent and give it a role no position can express. `elide-empty` is weaker still and is the only rule admissible for a node that holds its tokens directly: it drops the node where it is empty and leaves every other occurrence exactly as it stands, because replacing such a node by its single child would splice a bare token into the parent and strip the role the node's name was carrying. `splice` is for the error vocabulary, which is not syntax at all; splicing it out is what makes the main conformance lane measure structure *modulo* recovery, and the recovery lane is where its shape is measured instead. Every reason below is an argument about the reference's own structure. A reason of the form 'consumer X does not produce one' is inadmissible and must be rejected in review: this repository instruments a single consumer, so no automated check can distinguish a neutral rule from one shaped by that consumer, and the reasons are the only thing that can. Line numbers refer to upstreamCommit, so a pin bump fails until every citation has been re-read against the new source. Deliberately absent: UnclosedMark. It is a placeholder the parser overwrites and can appear in no tree from any input, so it is argued in ast/unattachable.json instead -- a normalisation rule for a node that never occurs would be unfalsifiable, and claiming it is 'measured in the recovery lane' would be false. At v0.81.0 the per-entry arity arguments describe grammar construction before comment reinsertion. Parser2.scala:317-480 may add PlainComment or DocComment children alongside those grammar children; those remain real children and the same per-occurrence arity guard keeps branching occurrences intact. Neither comment kind is transparent.",
   "treeKinds": [
     {
       "name": "AnnotationList",
@@ -17,8 +17,8 @@
       "rule": "elide",
       "reason": "argument() opens a mark, parses one expression, and closes Argument only on the branch where no `=` follows -- the named branch closes ArgumentNamed instead. The single expression is therefore the whole content, and the position in the enclosing ArgumentList is what makes it an argument.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2037",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2281"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2039",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2283"
       ]
     },
     {
@@ -36,16 +36,17 @@
       "rule": "elide",
       "reason": "The debug-interpolation production opens a mark, parses one expression and closes DebugInterpolator around it with no delimiter tokens of its own; the surrounding interpolation tokens belong to the enclosing string expression.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3396"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3398"
       ]
     },
     {
       "name": "Expr.Expr",
       "rule": "elide",
-      "reason": "Every site that closes Expr.Expr does so as close(openBefore(x), TreeKind.Expr.Expr) -- a mark opened immediately before an already-closed node -- so the wrapper's content is exactly that one node. It is the statement-and-precedence climb's bookkeeping: it records that a sub-expression was re-wrapped while climbing, not that anything is grouped. The child already carries the expression's own kind, so the wrapper's name adds no distinction the position does not.",
+      "reason": "The statement-and-precedence climb wraps an already-closed expression with close(openBefore(x), TreeKind.Expr.Expr). The expression dispatch also closes Expr.Expr around its single dispatched expression or ErrorTree. In each case the child supplies the expression kind and the wrapper adds bookkeeping, not grouping.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1662",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1690"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1664",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1692",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2130"
       ]
     },
     {
@@ -53,7 +54,7 @@
       "rule": "elide",
       "reason": "The hole-variable production closes around a single name node; the `?` marker is lexed into the name token itself rather than kept as a separate child, so the node adds an edge and nothing else.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2170"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2172"
       ]
     },
     {
@@ -61,7 +62,7 @@
       "rule": "elide",
       "reason": "The struct-put production opens a second mark after the `=` token, which it has already eaten, and closes StructPutRHS around the single right-hand expression. The operator stays a child of the enclosing Expr.StructPut, so this node holds one expression and nothing else.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1734"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1736"
       ]
     },
     {
@@ -69,8 +70,8 @@
       "rule": "elide",
       "reason": "unsafeExpr()'s own shape comment shows the fragment holding exactly one Type.Type, and the production closes it immediately after that single type; the `as` keyword is eaten before the mark is opened.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2846",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2860"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2848",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:2862"
       ]
     },
     {
@@ -86,9 +87,11 @@
       "name": "OperatorError",
       "rule": "splice",
       "recoveryMarker": true,
-      "reason": "Not syntax, and not even text. It is closed over a zero-width mark opened and closed at the same position when a binary operator is missing, so it holds no children and no tokens at all; it exists to give Weeder2 a place to raise MissingBinaryOperator later.",
+      "reason": "Not syntax, and not even text. It is closed over a zero-width mark opened and closed at the same position when a binary operator is missing, so it holds no children and no tokens at all. Parser2 reports MissingBinaryOperator; Weeder2 recognizes this marker and recovers with LetMatch(Wild).",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1658"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1660",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:1655",
+        "main/src/ca/uwaterloo/flix/language/phase/Weeder2.scala:1227"
       ]
     },
     {
@@ -96,8 +99,8 @@
       "rule": "elide",
       "reason": "pattern() dispatches on the first token to a function that closes the pattern's own kind, then closes Pattern.Pattern around that single closed node -- once at the end of the dispatch and once on the FCons branch via openBefore(lhs). The dispatch is what decides what the pattern is, and that decision is already the child's kind; Pattern.Pattern records only that a pattern was parsed here, which its position in the parent states.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3476",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3480"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3478",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3482"
       ]
     },
     {
@@ -105,7 +108,7 @@
       "rule": "elide",
       "reason": "variablePat() opens a mark, calls nameUnqualified once and closes; the name becomes an Ident node, so Pattern.Variable holds exactly that one node. An Ident directly under a pattern position already is the variable case, so the wrapper distinguishes nothing.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3487"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3489"
       ]
     },
     {
@@ -113,9 +116,9 @@
       "rule": "elide",
       "reason": "Every close site wraps exactly one already-closed predicate node -- atom, functional or guard -- with the leading `not`/`fix` qualifiers eaten into that inner node rather than kept here, so the body node contributes one edge and no leaf content.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4083",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4086",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4089"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4085",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4088",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4091"
       ]
     },
     {
@@ -123,10 +126,10 @@
       "rule": "elide",
       "reason": "The lattice-term productions eat the `;` separator before opening the mark and close around a single expression, pattern or type, so the node never holds the separator and never holds more than the one term.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3972",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4054",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4071",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4182"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3974",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4056",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4073",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:4184"
       ]
     },
     {
@@ -152,7 +155,7 @@
       "rule": "elide",
       "reason": "The type-argument production closes around a single Type.Type and never holds the surrounding brackets or commas, which belong to the enclosing Type.ArgumentList.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3675"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3677"
       ]
     },
     {
@@ -160,8 +163,8 @@
       "rule": "elide",
       "reason": "Both close sites wrap a single effect type after its separator has already been eaten: a backslash on the normal branch, or a slash on the recovery branch that emits ExpectedBackslashGotSlash. The node carries one type node and no token of its own.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3574",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3579"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3576",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3581"
       ]
     },
     {
@@ -169,10 +172,10 @@
       "rule": "elide",
       "reason": "The type productions re-close a single already-closed type node as Type.Type at every level of the precedence climb, using openBefore on the node they just built. It is the type equivalent of a parenthesis-free grouping level: one child, never a token, and never more than one.",
       "citations": [
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3591",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3609",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3618",
-        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3786"
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3593",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3611",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3620",
+        "main/src/ca/uwaterloo/flix/language/phase/Parser2.scala:3788"
       ]
     },
     {

@@ -6,10 +6,10 @@ This product includes software and artifacts derived from the Flix compiler proj
 
 <!-- generated: provenance -->
 - **Upstream Repository**: https://github.com/flix/flix
-- **Pinned Tag / Release**: `v0.80.0`
-- **Pinned Commit SHA**: `0c641c73c4635dee992d01c4364f224ea56d9a46`
-- **Git Tree Hash**: `0f545f3521e6628e7eda47b73df36f104f492612`
-- **Oracle Artifact SHA-256**: `0e9dec1e93071ada5eaba2e187499f0880b574e7e4ef62937d6f31c661c1fda0`
+- **Pinned Tag / Release**: `v0.81.0`
+- **Pinned Commit SHA**: `f204e53fb337d3e2266eab7fefdcfd50e1eebe21`
+- **Git Tree Hash**: `73447c5f4abef5dbcef3f48967dbb72a3620107f`
+- **Oracle Artifact SHA-256**: `8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74`
 <!-- /generated: provenance -->
 - **License**: Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 - **Copyright**: Copyright (c) 2015-2026 Flix authors & University of Waterloo

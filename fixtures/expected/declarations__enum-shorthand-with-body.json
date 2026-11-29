@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 2,
+  "generatedBy": "flix.spec.ProjectionExtractor",
+  "toolVersion": "2.0.0",
+  "form": "normalized",
+  "upstreamCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "oracleSha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74",
+  "units": [
+    {
+      "source": "fixtures/negative/declarations__enum-shorthand-with-body.flix",
+      "diagnostics": [
+      {"kind":"IllegalEnum","line":1,"col":6,"message":"IllegalEnum(Unknown,fixtures/negative/declarations__enum-shorthand-with-body.flix:1:6)"}
+    ],
+      "tree": {"kind":"Root","span":{"start":{"line":1,"col":1},"end":{"line":4,"col":1}},"children":[{"kind":"Decl.Enum","span":{"start":{"line":1,"col":1},"end":{"line":3,"col":2}},"children":[{"token":"KeywordEnum","text":"enum","start":{"line":1,"col":1},"end":{"line":1,"col":5}},{"kind":"Ident","span":{"start":{"line":1,"col":6},"end":{"line":1,"col":7}},"children":[{"token":"NameUppercase","text":"E","start":{"line":1,"col":6},"end":{"line":1,"col":7}}]},{"kind":"CaseBody","span":{"start":{"line":1,"col":7},"end":{"line":1,"col":14}},"children":[{"token":"ParenL","text":"(","start":{"line":1,"col":7},"end":{"line":1,"col":8}},{"kind":"Ident","span":{"start":{"line":1,"col":8},"end":{"line":1,"col":13}},"children":[{"token":"NameUppercase","text":"Int32","start":{"line":1,"col":8},"end":{"line":1,"col":13}}]},{"token":"ParenR","text":")","start":{"line":1,"col":13},"end":{"line":1,"col":14}}]},{"token":"CurlyL","text":"{","start":{"line":1,"col":15},"end":{"line":1,"col":16}},{"kind":"Case","span":{"start":{"line":2,"col":5},"end":{"line":2,"col":11}},"children":[{"token":"KeywordCase","text":"case","start":{"line":2,"col":5},"end":{"line":2,"col":9}},{"kind":"Ident","span":{"start":{"line":2,"col":10},"end":{"line":2,"col":11}},"children":[{"token":"NameUppercase","text":"C","start":{"line":2,"col":10},"end":{"line":2,"col":11}}]}]},{"token":"CurlyR","text":"}","start":{"line":3,"col":1},"end":{"line":3,"col":2}}]}]}
+    }
+  ]
+}

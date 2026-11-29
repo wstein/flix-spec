@@ -46,20 +46,20 @@ Pre-release evidence: [real consumer pilots and remaining adoption gates](docs/C
 
 Key components established:
 - **Oracle pin contract ([`pin.json`](pin.json))**: <!-- generated: pin-summary -->
-pinned to upstream release `v0.80.0` (`0c641c73…`, tree `0f545f35…`), the release asset's SHA-256 (`0e9dec1e…`)
+pinned to upstream release `v0.81.0` (`f204e53f…`, tree `73447c5f…`), the release asset's SHA-256 (`8adc20d6…`)
 <!-- /generated: pin-summary -->, the entry point actually used, the required library level, and the classpath requirement. The `attestation` field records that the jar is **verified by digest, not by build provenance**.
 - **Projection contract ([`docs/PROJECTION.md`](docs/PROJECTION.md))**: canonical projected tree format, load-bearing versus advisory elements, normalisation rules, and consumer projection maps.
 - **JSON schemas ([`schemas/`](schemas/))**: draft-07 definitions for `ast/treekind.json` and canonical projected trees, enforced in CI by [`TreeKindSchemaValidator`](tools/project/src/main/scala/flix/spec/TreeKindSchemaValidator.scala).
 - **Committed AST inventory ([`ast/treekind.json`](ast/treekind.json))**: 193 `TreeKind` nodes with qualified names, parent traits and forms, name-set digest `d4ca310e…`, and a provenance header naming the generator, tool version, upstream commit and the exact oracle jar it was derived from.
 - **Token inventory ([`ast/tokenkind.json`](ast/tokenkind.json))**: 160 `TokenKind`s (159 case objects plus `Err`), digest-pinned in `pin.json`. This is the contract for **lexical** consumers such as `flix-textmate`, which have no parse tree and cannot consume `fixtures/expected/`. Every `token` in a projected tree is validated against it — previously the projection schema declared `token` as an unconstrained string, so 134 distinct names were committed and checked against nothing. Fixture coverage of the lexical vocabulary is now measured exactly as tree-kind coverage is, and reported in [Kind status](#kind-status); `Eof` is the single exception, and it is structurally rather than incidentally uncovered: the lexer always appends it as a virtual sentinel, but the parser only ever tests `at(TokenKind.Eof)` to decide when to stop — it is never pushed onto the tree as a node's child, so no fixture, however constructed, can make it appear in a projected tree.
 - **Corpus definition ([`corpus/`](corpus/))**: <!-- generated: corpus -->
-**895** pinned `.flix` files (**718** under `main/`, **177** under `examples/`), inclusion rules, and a tree-hash-verified fetch script.
+**890** pinned `.flix` files (**713** under `main/`, **177** under `examples/`), inclusion rules, and a tree-hash-verified fetch script.
 <!-- /generated: corpus -->
 - **Projected fixtures ([`fixtures/`](fixtures/))**: **two committed forms of every parse**, both generated from the pinned oracle and both held under a diff gate. `fixtures/raw/` is the reference's own tree, node for node — the provenance record, the input to every measurement of the reference's own vocabulary, and the authority the recovery conformance lane compares against. `fixtures/expected/` is that tree **normalized**:
 <!-- generated: normalisation -->
-**2316 of 4750 nodes (48.8%)** removed by [`ast/transparency.json`](ast/transparency.json), which elides wrapper nodes that carry no information beyond their child and splices out the error-recovery vocabulary.
+**2349 of 4815 nodes (48.8%)** removed by [`ast/transparency.json`](ast/transparency.json), which elides wrapper nodes that carry no information beyond their child and splices out the error-recovery vocabulary.
 <!-- /generated: normalisation --> Doing that once here, with a reason argued from the reference's own structure and citations a reader can check, is neutral in a way that asking each consumer to re-derive it never was — with one instrumented consumer, no measurement could have told a neutral rule from one shaped by that consumer's grammar. Every document declares which form it is, in `form`. Kind names are sub-trait qualified, sources are repository-relative, and diagnostics record `kind`/`line` as gated with `col`/`message` advisory. At v0.80.0 comments are hidden from grammar lookahead and reinserted by the tree builder. Misplaced documentation is retained as `PlainComment` and diagnosed by `MisplacedDocComments`; `MisplacedComments` is no longer raised by Parser2. See [the current diagnostic contract](docs/CONFORMANCE.md#diagnostic-kind-coverage). Weeder-only diagnostics remain outside this parser pipeline.
-- **Annotation inventory ([`ast/annotation.json`](ast/annotation.json))**: the 16 annotations the reference defines, digest-pinned in `pin.json`. A third vocabulary, because the first two cannot express it: the lexer emits a single `TokenKind.Annotation` for every one of them, so the name lives in the token's `text` and no `TokenKind` digest moves when one is added, removed or renamed. It is a **coverage** vocabulary and never a validity check — the `Annotation` token is genuinely open, since Java interop annotations lex identically and upstream models exactly that with `Annotation.Error`. `ReachabilityRun` reports which of them real code exercises: 13 of 16 across the corpus, the other three covered by a fixture.
+- **Annotation inventory ([`ast/annotation.json`](ast/annotation.json))**: the 17 annotations the reference defines, digest-pinned in `pin.json`. A third vocabulary, because the first two cannot express it: the lexer emits a single `TokenKind.Annotation` for every one of them, so the name lives in the token's `text` and no `TokenKind` digest moves when one is added, removed or renamed. It is a **coverage** vocabulary and never a validity check — the `Annotation` token is genuinely open, since Java interop annotations lex identically and upstream models exactly that with `Annotation.Error`. `ReachabilityRun` reports which of them real code exercises: 13 of 17 across the corpus, the other four covered by a fixture.
 - **Retired vocabulary ([`ast/retired.json`](ast/retired.json))**: names the reference once defined and has since removed, with the tag each went at. Hand-maintained, because nothing in the current jar can say what used to be in an older one, and falsifiable — a retired name must be absent from the inventory it was retired from. An added kind announces itself under a name a reader can look up; a removed one leaves only a digest that no longer matches, and this is what survives it.
 - **Coverage, reachability and status ([`ast/coverage.json`](ast/coverage.json), [`ast/reachability.json`](ast/reachability.json), [`ast/status.json`](ast/status.json))**: what the fixtures exercise, what the reference emits across the whole corpus, and the joined per-kind verdict — see [Kind status](#kind-status) below.
 - **Conformance checking ([`docs/CONFORMANCE.md`](docs/CONFORMANCE.md))**: consumers emit canonical projected trees; [`Conformance`](tools/conformance/src/main/scala/flix/spec/Conformance.scala) does the comparison once, here, rather than four times across four repositories. Its report has **four lanes that are never summed**: `oracle_conformance` measures structure *modulo* error recovery against the normalized canonical tree; `recovery_conformance` measures error-recovery shape alone, against `fixtures/raw/`, scoped to the fixtures that recover from something; `diagnostic_conformance` measures whether the same units are rejected and carry the same gated `kind`/`line`, needing no tree and no projection map at all; `source_invariants` checks the consumer's output against its own input and inherits nothing. A consumer can pass any one and fail another, and CI asserts two such cases rather than asserting them in prose. Splitting recovery out is not forgiveness — recovery is a strategy, not a language feature, and two parsers can agree completely about valid programs while sharing nothing about how they resurface from a malformed one. Each consumer's projection map — its vocabulary, its own wrappers, and which of its own nodes are recovery markers — encodes facts about that consumer's grammar rather than about the reference, so it lives in that consumer's repository; `flix-spec` owns the schema ([`schemas/projection-map.schema.json`](schemas/projection-map.schema.json)), the canonical vocabulary its targets are checked against, and the comparison.
@@ -81,7 +81,7 @@ across v0.77.0–v0.79.0. See [the 0.79 migration notes](docs/MIGRATION-v0.79.0.
 The [syntax variant catalogue](docs/SYNTAX-COVERAGE.md) checks 32 declared production variants
 against specific fixture trees, token identities and diagnostics. It is bounded evidence, not a
 percentage of grammar completeness. [Historical syntax profiles](docs/SYNTAX-PROFILES.md) retain
-eleven separate oracle identities, vocabulary source identities and nine targeted probes per release; selecting a profile
+twelve separate oracle identities, vocabulary source identities and nine targeted probes per release; selecting a profile
 never relabels the current fixtures. These probes do not establish full historical grammar or corpus conformance.
 
 ### Kind status
@@ -101,7 +101,7 @@ construction* — is what turns a bare ratio into a status.
 | `structurally-unattachable` — cannot appear in any tree, argued in `ast/unattachable.json` | 6 | 1 |
 | `unknown` — neither exercised nor explained | 0 | 0 |
 
-Measured over 168 fixtures and 895 corpus files at pin `v0.80.0` (`0c641c73`).
+Measured over 172 fixtures and 890 corpus files at pin `v0.81.0` (`f204e53f`).
 `corpus-only` is the only row that is a to-do list. Machine-readable form:
 [`ast/status.json`](ast/status.json).
 <!-- /generated: status -->
@@ -252,7 +252,7 @@ Everything in `ast/`, `schemas/`, `fixtures/` and `corpus/corpus.json`, plus `pi
 published as `io.github.wstein:flix-spec` — for a consumer that would rather add a dependency than
 vendor files by hand. Versioning is documented in [`docs/VERSIONING.md`](docs/VERSIONING.md); in
 short it is plain semver, `<flixMajor>.<flixMinor>.<revision>`. This source tree configures
-`0.80.0` for Flix v0.80.0; publication is a separate release operation.
+`0.81.0` for Flix v0.81.0; publication is a separate release operation.
 
 The pin is deliberately **not** encoded in the version. A version can advertise a pin but never
 enforce one, and this project has already seen a consumer depend on fixtures from one Flix while
@@ -280,7 +280,7 @@ repositories {
 
 dependencies {
 <!-- generated: maven-coordinate -->
-    implementation("io.github.wstein:flix-spec:0.80.0")
+    implementation("io.github.wstein:flix-spec:0.81.0")
 <!-- /generated: maven-coordinate -->
 }
 ```

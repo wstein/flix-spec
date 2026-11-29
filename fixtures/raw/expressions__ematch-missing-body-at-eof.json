@@ -3,8 +3,8 @@
   "generatedBy": "flix.spec.ProjectionExtractor",
   "toolVersion": "2.0.0",
   "form": "raw",
-  "upstreamCommit": "0c641c73c4635dee992d01c4364f224ea56d9a46",
-  "oracleSha256": "0e9dec1e93071ada5eaba2e187499f0880b574e7e4ef62937d6f31c661c1fda0",
+  "upstreamCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "oracleSha256": "8adc20d60e2a6227aa167782448032eb17a87b5591af7a40c18f3289732c9b74",
   "units": [
     {
       "source": "fixtures/negative/expressions__ematch-missing-body-at-eof.flix",

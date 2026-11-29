@@ -20,11 +20,18 @@ two come apart, the ledger is where that is recorded rather than normalised away
 <!-- generated: defects -->
 | Id | Defect | Component | Disposition | Upstream | Triaged at pin |
 | --- | --- | --- | --- | --- | --- |
-| `FLIX-0001` | Predicate.ParamUntyped is dead by assignment in Parser2.param() | `Parser2` | accepted-upstream-defect | not filed | `0c641c73c463` |
-| `FLIX-0002` | Weeder2 crashes on a math-name operator used infix | `Weeder2` | accepted-upstream-defect | not filed | `0c641c73c463` |
+| `FLIX-0001` | Predicate.ParamUntyped is dead by assignment in Parser2.param() | `Parser2` | accepted-upstream-defect | not filed | `f204e53fb337` |
 
-2 entries, each re-checked against the pinned oracle on every run. See [`defects/ledger.json`](../defects/ledger.json) for each reproducer, its citations and the full impact note.
+1 entry, each re-checked against the pinned oracle on every run. See [`defects/ledger.json`](../defects/ledger.json) for each reproducer, its citations and the full impact note.
 <!-- /generated: defects -->
+
+`FLIX-0002` (math-name infix operator crashes Weeder2) is fixed at v0.81.0.
+The retained reproducer is rejected by a compiler crash in the v0.80.0 release
+asset and checks successfully with v0.81.0. `NameMathRegressionTest` checks the
+current pinned weeder. Run `bash tools/oracle/check-namemath-history.sh
+<v0.80.0-jar> <v0.81.0-jar>` to repeat the historical comparison after
+downloading both official release assets. The active ledger records only
+defects still present at the current pin.
 
 ## What makes an entry
 
