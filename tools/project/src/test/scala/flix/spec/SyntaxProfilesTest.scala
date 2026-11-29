@@ -12,8 +12,9 @@ import org.scalatestplus.junit.JUnitRunner
 class SyntaxProfilesTest extends AnyFunSuite with Matchers {
   private val root = Paths.get("../..").toAbsolutePath.normalize()
 
-  test("eleven exact release profiles validate independently of the current inventory") {
-    SyntaxProfiles.validate(root) shouldBe 11
+  test("twelve exact release profiles validate independently of the current inventory") {
+    SyntaxProfiles.validate(root) shouldBe 12
+    SyntaxProfiles.select(root, "0.81.0")("tag").asString shouldBe "v0.81.0"
     SyntaxProfiles.select(root, "0.80.0")("tag").asString shouldBe "v0.80.0"
     intercept[IllegalArgumentException](SyntaxProfiles.select(root, "latest"))
   }
@@ -75,9 +76,9 @@ class SyntaxProfilesTest extends AnyFunSuite with Matchers {
   test("mutation: changed oracle expectation fails its digest") {
     mutated(r => edit(r, "profiles/expected/0.75.0/law.json")(_ + "\n"))(_.getMessage should include("digest mismatch"))
   }
-  test("mutation: a twelfth release profile is rejected") {
+  test("mutation: a thirteenth release profile is rejected") {
     mutated(r => manifest(r)(entries => entries :+ entries.head))(
-      _.getMessage should include("profiles/profiles.json.profiles: 12 item(s), more than maxItems 11")
+      _.getMessage should include("profiles/profiles.json.profiles: 13 item(s), more than maxItems 12")
     )
   }
   test("mutation: a missing source identity is rejected") {
@@ -187,7 +188,7 @@ class SyntaxProfilesTest extends AnyFunSuite with Matchers {
     SyntaxProfiles.Versions.foreach { version =>
       def accepted(id: String): Json = Json.parseFile(root.resolve(s"profiles/expected/$version/$id.json"))("accepted")
       accepted("effect-type-parameter") shouldBe Json.JBool(!version.startsWith("0.75."))
-      accepted("complex-row-tail") shouldBe Json.JBool(Set("0.78.0", "0.79.0", "0.80.0").contains(version))
+      accepted("complex-row-tail") shouldBe Json.JBool(Set("0.78.0", "0.79.0", "0.80.0", "0.81.0").contains(version))
     }
   }
   private def names(value: Json, key: String): List[String] = value match {
@@ -203,7 +204,7 @@ class SyntaxProfilesTest extends AnyFunSuite with Matchers {
         else "ColonColonTight"
       names(tight, "token").filter(_.startsWith("ColonColon")) shouldBe List(expected)
       val comments = Json.parseFile(root.resolve(s"profiles/expected/$version/comments.json"))
-      if (Set("0.79.0", "0.80.0").contains(version)) {
+      if (Set("0.79.0", "0.80.0", "0.81.0").contains(version)) {
         names(comments, "kind") should contain("DocComment")
         names(comments, "kind") should contain("PlainComment")
         names(comments, "kind") should not contain "CommentList"
